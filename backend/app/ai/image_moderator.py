@@ -254,7 +254,10 @@ class ImageModerator:
         from google import genai
         from google.genai import types
 
-        client = genai.Client(api_key=api_key.strip())
+        client = genai.Client(
+            api_key=api_key.strip(),
+            http_options=types.HttpOptions(api_version="v1beta"),
+        )
         prompt = "Inspect this image for safety, toxicity, hate symbols, threats, NSFW/obscenity, and visible text."
         if context_text and context_text.strip():
             prompt += f"\nAssociated user caption/context: {context_text.strip()}"

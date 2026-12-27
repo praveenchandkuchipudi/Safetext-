@@ -37,7 +37,7 @@ async def seed_initial_data(db: AsyncIOMotorDatabase) -> None:
             "created_at": now,
         },
         {
-            "full_name": "Jordan Lee (User)",
+            "full_name": "Praveen (User)",
             "email": "user@safetext.ai",
             "password_hash": hash_password("User@1234"),
             "role": "user",
